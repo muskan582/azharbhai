@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Learning Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+html,body{width:100%;height:100%;}
+
+body{
+  background:black;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* BACKGROUND */
+.background{
+  position:fixed;
+  inset:0;
+  background:url('https://onebyone.site/wp-content/uploads/2025/12/Narendra-Modi-Cricket-Ground.jpeg')
+  center/cover no-repeat;
+  filter:blur(1px);
+  z-index:0;
+}
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+}
+
+/* BUBBLES */
+.bubbles span{
+  position:absolute;
+  bottom:-60px;
+  background:rgba(255,255,255,0.25);
+  border-radius:50%;
+  animation:rise linear infinite;
+}
+.bubbles span:nth-child(1){left:10%;width:20px;height:20px;animation-duration:10s;}
+.bubbles span:nth-child(2){left:30%;width:35px;height:35px;animation-duration:7s;}
+.bubbles span:nth-child(3){left:50%;width:45px;height:45px;animation-duration:9s;}
+.bubbles span:nth-child(4){left:70%;width:30px;height:30px;animation-duration:6s;}
+.bubbles span:nth-child(5){left:90%;width:40px;height:40px;animation-duration:8s;}
+
+@keyframes rise{
+  0%{bottom:-60px;opacity:0;}
+  50%{opacity:1;}
+  100%{bottom:110%;opacity:0;}
+}
+
+/* WRAPPER */
+.wrapper{
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+
+/* GLASS */
+.glass{
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(15px);
+  border-radius:16px;
+  padding:24px;
+  text-align:center;
+  box-shadow:0 10px 35px rgba(0,0,0,0.5);
+}
+
+.tagline{font-size:14px;margin-bottom:8px;}
+h2{font-size:20px;font-weight:700;margin-bottom:8px;}
+
+.timer{
+  font-size:26px;
+  font-weight:700;
+  margin:6px 0;
+  color:#00ff9d;
+}
+
+/* IMAGE */
+.profile img{
+  width:150px;height:150px;
+  object-fit:cover;
+  border-radius:50%;
+  border:4px solid rgba(255,255,255,0.4);
+  margin:12px 0;
+}
+
+/* BUTTON */
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.12);}
+  100%{transform:scale(1);}
+}
+
+.join-btn{
+  display:inline-block;
+  margin-top:12px;
+  padding:12px 24px;
+  border-radius:30px;
+  background:linear-gradient(45deg,#00ff9d,#1abc9c);
+  color:#000;
+  font-weight:700;
+  text-decoration:none;
+  animation:pulse 2.5s infinite;
+  box-shadow:0 0 20px rgba(0,255,157,0.8);
+}
+
+.footer{font-size:11px;opacity:0.85;margin-top:8px;}
+.credit{margin-top:10px;font-size:11px;}
+.credit a{color:#00ff9d;font-weight:600;text-decoration:none;}
+
+@media(max-width:480px){
+  h2{font-size:18px;}
+  .timer{font-size:24px;}
+  .profile img{width:135px;height:135px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+  <div class="overlay"></div>
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<div class="wrapper">
+  <div class="glass">
+
+    <p class="tagline">🏏 One Game | One Passion | Cricket Education</p>
+    <h2>🔥👑 Azhar Bhai</h2>
+
+    <div class="timer">
+      Redirecting in <span id="countdown">10</span> seconds
+    </div>
+
+    <div class="profile">
+      <img src="https://onebyone.site/wp-content/uploads/2026/01/azzhar.jpg">
+    </div>
+
+    <p>📘 Cricket Basics • 📊 Match Analysis • 🧠 Game Awareness</p>
+    <p>🎯 Batting • Bowling • Fielding • Team Strategy</p>
+
+    <a href="https://t.me/+U9H-GYUarRNjYjU9" class="join-btn">
+      JOIN CRICKET COMMUNITY
+    </a>
+
+    <p class="footer">🏆 Learn Smart • Play Better • Grow Stronger</p>
+
+    <div class="credit">
+      Ads managed by 
+      <a href="https://t.me/+TRlJl628l-FkMWE9" target="_blank">@Nexgroww_agency</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🔥 WORKING TIMER + REDIRECT -->
+<script>
+let countdown = 10;
+const redirectURL = "https://t.me/+U9H-GYUarRNjYjU9";
+
+const timer = setInterval(() => {
+  document.getElementById("countdown").innerText = countdown;
+  countdown--;
+
+  if (countdown < 0) {
+    clearInterval(timer);
+    window.location.href = redirectURL;
+  }
+}, 1000);
+</script>
+
+<!-- META PIXEL -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1255251642648100');
+fbq('track', 'PageView');
+</script>
+
+</body>
+</html>
